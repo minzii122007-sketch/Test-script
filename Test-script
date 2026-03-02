@@ -1,0 +1,72 @@
+-- [[ @THUDIEMRENA V16.12 - ORIGINAL SIDEBAR EDITION - BY MO KI MA ]] --
+local lp = game.Players.LocalPlayer
+local camera = workspace.CurrentCamera
+local RS = game:GetService("RunService")
+local TS = game:GetService("TweenService")
+local UIS = game:GetService("UserInputService")
+local Debris = game:GetService("Debris")
+
+-- Core States
+local States = { Spd = false, InfJump = false, Noclip = false, Esp = false }
+
+-- 1. CLEANUP OLD UI
+if lp.PlayerGui:FindFirstChild("TDR_Main") then lp.PlayerGui.TDR_Main:Destroy() end
+
+-- 2. MAIN GUI SYSTEM
+local MainGui = Instance.new("ScreenGui", lp.PlayerGui)
+MainGui.Name = "TDR_Main"
+MainGui.ResetOnSpawn = false
+
+-- Loading Screen (Forced Destroy)
+local Intro = Instance.new("Frame", MainGui)
+Intro.Size = UDim2.new(1, 0, 1, 0); Intro.BackgroundColor3 = Color3.fromRGB(0,0,0); Intro.BackgroundTransparency = 0.5; Intro.ZIndex = 5000
+
+local LoadGroup = Instance.new("Frame", Intro)
+LoadGroup.Size = UDim2.new(0, 300, 0, 100); LoadGroup.Position = UDim2.new(0.05, 0, 0.8, 0); LoadGroup.BackgroundTransparency = 1
+
+local CircleF = Instance.new("Frame", LoadGroup)
+CircleF.Size = UDim2.new(0, 60, 0, 60); CircleF.BackgroundTransparency = 1
+Instance.new("UIStroke", CircleF).Color = Color3.fromRGB(255, 255, 255)
+Instance.new("UICorner", CircleF).CornerRadius = UDim.new(1,0)
+
+local FT = Instance.new("TextLabel", CircleF)
+FT.Text = "F"; FT.Size = UDim2.new(1,0,1,0); FT.TextColor3 = Color3.fromRGB(255,255,255); FT.TextScaled = true; FT.BackgroundTransparency = 1; FT.Font = "SourceSansBold"
+
+local LB = Instance.new("Frame", LoadGroup); LB.Size = UDim2.new(0, 200, 0, 8); LB.Position = UDim2.new(0, 75, 0, 35); LB.BackgroundColor3 = Color3.fromRGB(30,30,30); Instance.new("UICorner", LB)
+local Fill = Instance.new("Frame", LB); Fill.Size = UDim2.new(0,0,1,0); Fill.BackgroundColor3 = Color3.fromRGB(255,0,0); Instance.new("UICorner", Fill)
+
+-- 3. SIDEBAR (RIGHT SIDE)
+local Sidebar = Instance.new("Frame", MainGui)
+Sidebar.Size = UDim2.new(0, 30, 0, 250); Sidebar.Position = UDim2.new(1, 0, 0.5, -125)
+Sidebar.BackgroundColor3 = Color3.fromRGB(15, 15, 15); Sidebar.BackgroundTransparency = 0.3; Sidebar.Visible = false
+Instance.new("UIStroke", Sidebar).Color = Color3.fromRGB(0, 255, 0); Instance.new("UICorner", Sidebar)
+
+local SideText = Instance.new("TextLabel", Sidebar)
+SideText.Text = "menu scripts Failixu v16.12"
+SideText.Size = UDim2.new(1, 0, 1, 0); SideText.Rotation = 90; SideText.TextColor3 = Color3.fromRGB(0, 255, 0); SideText.BackgroundTransparency = 1; SideText.Font = "SourceSansBold"; SideText.TextSize = 14
+
+-- 4. MAIN MENU & TOGGLE
+local Main = Instance.new("Frame", MainGui)
+Main.Size = UDim2.new(0, 350, 0, 400); Main.Position = UDim2.new(0.5, -175, 0.5, -200); Main.BackgroundColor3 = Color3.fromRGB(12,12,12); Main.Visible = false
+Instance.new("UIStroke", Main).Color = Color3.fromRGB(0,255,0); Instance.new("UICorner", Main); Main.Active = true; Main.Draggable = true
+
+local Container = Instance.new("ScrollingFrame", Main)
+Container.Size = UDim2.new(1, -20, 1, -60); Container.Position = UDim2.new(0, 10, 0, 50); Container.BackgroundTransparency = 1; Container.ScrollBarThickness = 2
+Instance.new("UIListLayout", Container).Padding = UDim.new(0,10)
+
+local FlyText = Instance.new("TextLabel", MainGui)
+FlyText.Text = "@thudiemrena"; FlyText.Size = UDim2.new(0, 400, 0, 50); FlyText.Position = UDim2.new(-1, 0, 0.5, -25); FlyText.BackgroundTransparency = 1; FlyText.TextColor3 = Color3.fromRGB(0,255,0); FlyText.Font = "SpecialElite"; FlyText.TextSize = 40; FlyText.Visible = false
+
+local Tog = Instance.new("TextButton", MainGui)
+Tog.Size = UDim2.new(0, 55, 0, 55); Tog.Position = UDim2.new(0, 20, 0.4, 0); Tog.Text = "F"; Tog.Visible = false; Tog.BackgroundColor3 = Color3.fromRGB(0,0,0); Tog.TextColor3 = Color3.fromRGB(0,255,0)
+Instance.new("UICorner", Tog).CornerRadius = UDim.new(1,0); Instance.new("UIStroke", Tog).Color = Color3.fromRGB(0,255,0)
+
+---------------------------------------------------------
+-- LOGIC SECTION
+---------------------------------------------------------
+TS:Create(Fill, TweenInfo.new(13, Enum.EasingStyle.Linear), {Size = UDim2.new(1,0,1,0)}):Play()
+task.delay(13.5, function() 
+    Intro:Destroy() 
+    Tog.Visible = true 
+    Sidebar.Visible = true
+    TS:Create(Sidebar, TweenInfo.new(0.5, Enum.EasingStyle.Back), {Position = UDim2.new(1, -35, 0
